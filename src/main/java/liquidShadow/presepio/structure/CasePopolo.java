@@ -49,4 +49,11 @@ public class CasePopolo implements IchangeHourListener {
 		ledCaseLontane.low();
 	}
 
+	@Override
+	public void check() {
+		LOG.info("Case lontane {}", ledCaseLontane.getState().getValue());
+		LOG.info("Case {}", ledCase.getState().getValue());
+		
+	}
+
 }

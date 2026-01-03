@@ -82,4 +82,10 @@ public class Sole implements IchangeHourListener {
 		
 	}
 
+	@Override
+	public void check() {
+		// TODO Auto-generated method stub
+		
+	}
+
 }

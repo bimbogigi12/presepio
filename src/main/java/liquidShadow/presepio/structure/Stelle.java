@@ -95,4 +95,10 @@ public class Stelle implements IchangeHourListener {
 		ledStar2.high();
 	}
 
+	@Override
+	public void check() {
+		LOG.info("Stelle 1 {}", ledStar1.getState().getValue());
+		LOG.info("Stelle 2 {}", ledStar2.getState().getValue());
+	}
+
 }

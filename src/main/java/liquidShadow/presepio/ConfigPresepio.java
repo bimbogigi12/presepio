@@ -9,6 +9,7 @@ public class ConfigPresepio {
 	public static int SUNRISE = 6;
 	public static int SUNSET = 18;
 	public static boolean debug = false;
+	//public static int stopAfterDays = 1;
 	public static int stopAfterDays = 5;
 	
 	public static Pin buttonStartPosition = RaspiPin.GPIO_02;

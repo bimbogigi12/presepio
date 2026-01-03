@@ -46,4 +46,10 @@ public class Fiume implements IchangeHourListener{
 		pinFiume.low();
 	}
 
+
+	@Override
+	public void check() {
+		LOG.info("Fiume {}", pinFiume.getState().getValue());
+	}
+
 }

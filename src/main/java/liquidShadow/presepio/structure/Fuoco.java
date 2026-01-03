@@ -111,4 +111,10 @@ public class Fuoco implements IchangeHourListener {
 		ledFuoco.blink(blink);
 	}
 
+	@Override
+	public void check() {
+		LOG.info("Fuoco 1 {}", ledFuoco.getState().getValue());
+		LOG.info("Fuoco 2 {}", pinFuocoFlat.getState().getValue());
+	}
+
 }

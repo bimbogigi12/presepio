@@ -44,4 +44,9 @@ public class Ponte implements IchangeHourListener {
 		
 	}
 
+	@Override
+	public void check() {
+		LOG.info("Ponte {}", ledPonte.getState().getValue());
+	}
+
 }

@@ -1,5 +1,6 @@
 package liquidShadow.presepio;
 
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.GregorianCalendar;
@@ -16,9 +17,7 @@ import com.pi4j.io.gpio.PinState;
 
 import liquidShadow.presepio.structure.Capanna;
 import liquidShadow.presepio.structure.CasePopolo;
-import liquidShadow.presepio.structure.Fiume;
 import liquidShadow.presepio.structure.Fuoco;
-import liquidShadow.presepio.structure.Pizzaiolo;
 import liquidShadow.presepio.structure.Ponte;
 import liquidShadow.presepio.structure.Pozzo;
 import liquidShadow.presepio.structure.Stelle;
@@ -27,6 +26,7 @@ public class Presepio {
 
 	private static int hour = ConfigPresepio.BEGINHOUR;
 	private static boolean running = false;
+	private static boolean isTestMode = false;
 	
 	private static int daysGone = 0;
 	
@@ -45,15 +45,16 @@ public class Presepio {
 		structures.add(new Capanna());
 		structures.add(new Pozzo());
 		structures.add(new Fuoco());
-		structures.add(new Pizzaiolo());
+		//structures.add(new Pizzaiolo());
 		structures.add(new CasePopolo());
 		//structures.add(new Sole());
 		structures.add(new Stelle());
 		structures.add(new Ponte());
-		structures.add(new Fiume());
+		//structures.add(new Fiume());
 		
+		isTestMode = args.length > 0 && "1".equals(args[0]);
 		
-		if (args.length > 0 && "1".equals(args[0])) {
+		if (isTestMode) {
 			test();
 		}
 		
@@ -71,6 +72,9 @@ public class Presepio {
 				nextHour();
 				if (daysGone >= ConfigPresepio.stopAfterDays) {
 					stopTime();
+					if (isTestMode) {
+						checkStructure();
+					}
 				}
 			}
 			
@@ -132,6 +136,15 @@ public class Presepio {
 		for (IchangeHourListener struct: structures) {
 			struct.ended();
 		}
+		writeStatusFile();
+	}
+	
+	private static void checkStructure() {
+		LOG.info("check Strucures");
+		
+		for (IchangeHourListener struct: structures) {
+			struct.check();
+		}
 	}
 	
 	private static void nextHour() {
@@ -148,10 +161,25 @@ public class Presepio {
 			struct.changedHour(hour);
 		}
 		
+		writeStatusFile();
+		
 		try {
 			Thread.sleep(ConfigPresepio.WAIT_TIME_FOR_HOUR);
 		} catch (InterruptedException e) {
 			e.printStackTrace();
+		}
+	}
+
+	private static void writeStatusFile() {
+		try {
+			PrintWriter writer = new PrintWriter("/home/pi/project/presepe/runPresepeStatus.txt", "UTF-8");
+			writer.println("hour="+hour);
+			writer.println("sound=1");
+			writer.println("running="+(running?"1":"0"));		
+			writer.close();
+		} catch(Exception ex) {
+			
+			LOG.error(ex);
 		}
 	}
 	

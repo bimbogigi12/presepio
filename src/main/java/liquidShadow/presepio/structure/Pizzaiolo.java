@@ -99,5 +99,11 @@ private static Logger LOG = LogManager.getLogger(Pizzaiolo.class);
 		LOG.info("Test Pizzaiolo");
 		ledPizza.low();
 	}
+
+	@Override
+	public void check() {
+		// TODO Auto-generated method stub
+		
+	}
 	
 }

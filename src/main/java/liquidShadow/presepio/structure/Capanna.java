@@ -128,4 +128,32 @@ public class Capanna implements IchangeHourListener {
 		ledFallingStar.high();
 	}
 
+	@Override
+	public void check() {
+		LOG.info("Led Capanna {}", ledCapanna.getState().getValue());
+		
+		LOG.info("Accensione Capanna");
+		ledCapanna.high();
+		try {
+			Thread.sleep(1500);
+		} catch (InterruptedException e) {
+			e.printStackTrace();
+		}
+		LOG.info("Spegnimento Capanna");
+		ledCapanna.low();
+		
+		LOG.info("Led Stella cometa {}", ledFallingStar.getState().getValue());
+		LOG.info("Led Mangiatoia {}", ledMangiatoia.getState().getValue());
+		
+		LOG.info("Accensione Mangiatoia");
+		ledMangiatoia.high();
+		try {
+			Thread.sleep(1500);
+		} catch (InterruptedException e) {
+			e.printStackTrace();
+		}
+		LOG.info("Spegnimento Mangiatoia");
+		ledMangiatoia.low();
+	}
+
 }
